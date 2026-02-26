@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu - HTS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+        
+        .heart {
+            color: #ff6b6b;
+            font-size: 3em;
+            margin: 20px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .message-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.3em;
+        }
+        
+        .message-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .apology-box {
+            border-left-color: #ff6b6b;
+        }
+        
+        .message-box p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        .memory-lane {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .memory-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .memory-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .memory-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .memory-item h3 {
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .memory-item p {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .quote {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .quote p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        
+        .quote .author {
+            margin-top: 10px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        .hidden-message {
+            display: none;
+            background: #f0f9ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px dashed #667eea;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hidden-message.show {
+            display: block;
+        }
+        
+        .hidden-message p {
+            color: #333;
+            line-height: 1.8;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+        }
+        
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .memory-lane {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="heart">❤️</div>
+                <h1>Untuk Kamu firdaus</h1>
+                <div class="subtitle">Sebuah pesan dari hati</div>
+            </div>
+            
+            <div class="message-section">
+                <div class="section-title">
+                    <span>🙏</span>
+                    <span>Ucapan Maaf</span>
+                </div>
+                <div class="message-box apology-box">
+                    <p>
+                        Firdaus, <span class="highlight">aku minta maaf</span> jika selama ini banyak salah dan khilaf. 
+                        Mungkin selama ini aku belum bisa menjadi yang terbaik untukmu. 
+                        Aku sadar, ini bukanlah hal yang mudah, Maaf jika aku tak cukup peka membaca situasi. Maaf jika pernah membuatmu risau atau kecewa dengan sikapku
+                        tapi kehadiranmu tetap berarti.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="message-section">
+                <div class="section-title">
+                    <span>💕</span>
+                    <span>Ucapan Terima Kasih</span>
+                </div>
+                <div class="message-box">
+                    <p>
+                        <span class="highlight">Terima kasih</span> sudah mau bertahan dan menerima kekuranganku. 
+                        Terima kasih untuk setiap pesan singkatmu yang selalu membuat hariku lebih cerah,Makasih yaa walaupun kita ga ada hubungan tapi kamu selalu nyempetin waktu buat kabarin aku sesibuk apapun itu. 
+                        untuk setiap tawa yang kita bagi dan untuk setiap momen. 
+                        Kamu adalah <span class="highlight">pelangi di tengah hujan</span> yang tak terduga.
+                    </p>
+                </div>
+            </div>
+        
+            
+            <div class="quote">
+                <p>"Tidak semua hubungan perlu diberi label untuk bisa berarti. 
+                Terkadang, yang tanpa status justru mengajarkan kita arti keikhlasan."</p>
+                <div class="author">- Untukmu</div>
+            </div>
+            
+            <div class="button-container">
+                <button class="btn btn-primary" onclick="showMessage('maaf')">
+                    <span>💌</span> Pesan Maaf Lainnya
+                </button>
+                <button class="btn btn-secondary" onclick="showMessage('terimakasih')">
+                    <span>🌸</span> Pesan Terima Kasih
+                </button>
+            </div>
+            
+            <div id="hiddenMessage" class="hidden-message">
+                <p id="messageContent"></p>
+            </div>
+            
+            <div class="footer">
+                <p>Dibuat dengan sepenuh hati  Bila❤️</p>
+                <p style="font-size: 0.8em; margin-top: 5px;">Untuk kamu yang selalu ada di hati</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showMessage(type) {
+            const hiddenMessage = document.getElementById('hiddenMessage');
+            const messageContent = document.getElementById('messageContent');
+            
+            if (type === 'maaf') {
+                messageContent.innerHTML = `
+                    Maaf jika aku sering membuatmu bingung dengan status kita.<br>
+                    Maaf jika kadang aku terlalu banyak menuntut perhatianmu.<br>
+                    Maaf jika aku belum bisa memberikan kepastian yang kau mau.<br><br>
+                    Tapi percayalah, meski tanpa status, ketulusanku padamu tetap sama.
+                `;
+            } else {
+                messageContent.innerHTML = `
+                    Terima kasih untuk setiap sabarmu menghadapi sikapku.<br>
+                    Terima kasih untuk setiap kali kamu memilih bertahan.<br>
+                    Terima kasih untuk tiap "selamat pagi" dan "selamat malam" mu.<br><br>
+                    Kamu adalah alasan aku percaya bahwa cinta tak perlu rumit.
+                `;
+            }
+            
+            hiddenMessage.classList.add('show');
+            
+            // Scroll ke pesan
+            hiddenMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // Animasi tambahan saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Website untuk kamu sudah siap!');
+            
+            // Efek mengetik otomatis di console (opsional)
+            const messages = [
+                '🌸 Untuk kamu yang spesial...',
+                '💕 Maaf dan terima kasih...',
+                '🌟 Semoga kita selalu baik-baik saja...'
+            ];
+            
+            let index = 0;
+            setInterval(() => {
+                console.log(messages[index % messages.length]);
+                index++;
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
